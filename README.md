@@ -4,6 +4,8 @@
 
 前端是 Vue 3 + Vite，后端是 FastAPI。
 
+> 想部署到服务器 / VPS / 局域网另一台机器，请看 **[DEPLOY.md](DEPLOY.md)**：建表 SQL、.env 逐项说明、systemd 与 NSSM 常驻、Nginx 反向代理（含 SSE 配置）、常见故障排查都在里面。
+
 ## 功能
 
 - 邮箱验证码登录（SMTP 发送，验证码存 Redis 并带过期时间）
