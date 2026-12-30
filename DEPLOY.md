@@ -210,7 +210,13 @@ cd frontend
 npm ci
 ```
 
-**关键一步：构建前必须告诉前端后端在哪。** 新建 `frontend/.env.production`：
+**关键一步：构建前必须告诉前端后端在哪。** 仓库里已给了模板 `frontend/.env.production.example`，复制一份改名：
+
+```bash
+cp frontend/.env.production.example frontend/.env.production   # Windows: copy
+```
+
+内容按部署形态二选一：
 
 ```ini
 # 同源反代（推荐，能免掉 CORS）
@@ -269,7 +275,7 @@ server {
 |---|---|---|
 | `main.py` 的 `allow_origins` | 只允许 `localhost:5173` / `8080` | 用上面 `/api` 同源反代则不必改（同源无 CORS）；若前后端分离部署，把域名加进列表，**不要用 `["*"]` 配 `allow_credentials=True`** |
 | `main.py` 的 `host="localhost"` | 只监听本机 | 用 `uvicorn --host 0.0.0.0` 启动，或直接把这一行改成 `0.0.0.0` |
-| `frontend/.env.production` | 未创建 | 写 `VITE_API_BASE=/api` 或后端完整地址，改完必须重新 `npm run build` |
+| `frontend/.env.production` | 仓库里只有模板 `.env.production.example` | 复制成 `.env.production`，写 `VITE_API_BASE=/api` 或后端完整地址，改完必须重新 `npm run build` |
 
 另外 `main.py` 里 `/` 返回的 `docs` 链接写死了 `localhost:8002`，只是提示文字，可改可不改。
 
@@ -300,40 +306,25 @@ server {
 
 ## 9. 可选：用 Docker 起中间件
 
-只把三个存储服务容器化，后端和前端仍在本机跑，最简单也不影响调试。存成 `docker-compose.yml`：
-
-```yaml
-services:
-  mysql:
-    image: mysql:8.0
-    environment:
-      MYSQL_ROOT_PASSWORD: root_pwd
-      MYSQL_DATABASE: stu_mysql
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
-    ports: ["3306:3306"]
-    volumes: ["mysql_data:/var/lib/mysql"]
-
-  redis:
-    image: redis:7-alpine
-    ports: ["6379:6379"]
-
-  neo4j:
-    image: neo4j:5
-    environment:
-      NEO4J_AUTH: neo4j/your_neo4j_password
-    ports: ["7474:7474", "7687:7687"]
-    volumes: ["neo4j_data:/data"]
-
-volumes:
-  mysql_data:
-  neo4j_data:
-```
+仓库根目录已经放了 `docker-compose.yml`，只容器化 MySQL / Redis / Neo4j 三个存储服务，后端和前端仍在本机跑：
 
 ```bash
+cp .env.example .env      # 先填好口令，compose 会自动读取同目录的 .env 做变量替换
 docker compose up -d
+docker compose ps         # 等 mysql / neo4j 变成 healthy
 ```
 
-起来之后仍要按 2.1 建表、按 2.2 建库和导图谱；`NEO4J_AUTH` 的密码要和 `.env` 的 `NEO4J_PASSWORD` 一致。
+口令是联动的，不用改两处：
+
+- MySQL 的 root 口令取 `.env` 里的 `MYSQL_PASSWORD`
+- Neo4j 的口令取 `.env` 里的 `NEO4J_PASSWORD`
+- 库名取 `.env` 里的 `MYSQL_DATABASE`
+
+没填 `.env` 时会退回 compose 里的默认值（仅供本机自测）。
+
+容器起来之后仍要按 **2.1 建表**、按 **2.2 建库并导入图谱**。
+
+> 公网部署记得把 `docker-compose.yml` 里 `3306:3306`、`6379:6379`、`7474:7474`、`7687:7687` 的端口映射删掉，或改成只绑 `127.0.0.1:...`，这些端口不该直接暴露在公网。
 
 ---
 

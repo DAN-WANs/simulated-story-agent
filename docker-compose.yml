@@ -1,0 +1,71 @@
+# 只把三个存储服务容器化，后端和前端仍在本机跑，最简单也不影响调试。
+#
+# 用法：
+#   1. 先把 .env.example 复制成 .env 并填好（compose 会自动读取同目录的 .env 做变量替换）
+#   2. docker compose up -d
+#   3. 按 DEPLOY.md 第 2 节建表、建 Neo4j 库并导入图谱
+#
+# 口令联动说明：
+#   MySQL 的 root 口令取 .env 里的 MYSQL_PASSWORD，Neo4j 口令取 NEO4J_PASSWORD，
+#   所以容器里的密码和你后端连的密码天然一致，不需要改两处。
+#   没填 .env 时会用下面 :带 的默认值（仅供本机自测，别在公网这么跑）。
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: story-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-root_pwd}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-stu_mysql}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_PASSWORD:-root_pwd}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: story-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5
+    container_name: story-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-please_change_me}
+      NEO4J_server_memory_pagecache_size: 512M
+      NEO4J_server_memory_heap_max__size: 1G
+    ports:
+      - "7474:7474"   # Browser，仅本机调试用，公网请删掉这两行端口映射
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7474 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql_data:
+  redis_data:
+  neo4j_data:
