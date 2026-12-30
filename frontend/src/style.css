@@ -1,0 +1,399 @@
+/* ==========================================================================
+   《想要成为影之实力者！》双模式美学 · 圆润暗黑奇幻 / 魔力球感
+   [data-theme="shadow"] 暗影模式：深紫黑 / 紫罗兰魔力 / 绯红点睛 / 柔和紫光
+   [data-theme="mob"]    路人模式：暖白浅米 / 蓝绿与金 / 明亮学园日常
+   :root 默认即 shadow（移动端与首次进入优先沉浸的暗影基底）
+   圆角体系（同心圆角）：卡片 26~28px · 内嵌卡片 20px · 输入框 28px ·
+                      按钮/标签 9999px 胶囊 · 头像/发送键 50% 正圆
+   ========================================================================== */
+
+:root {
+  /* ---- 字体体系 ----
+     display：思源宋体 Heavy（Noto Serif SC 900），中文史诗正剧大标题
+     drama：站酷小薇（ZCOOL XiaoWei）+ 思源宋体回退，古风衬线，用于副标题 / 标签 / 叙事强调
+     roar：「暗影剧场」念白专用，Cinzel 先吃拉丁字母，中文落志莽行书狂草（Zhi Mang Xing）
+     num：罗马雕刻体 Cinzel，数字与拉丁字母（Shadow / I Am Atomic） */
+  --font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
+  --font-drama: 'ZCOOL XiaoWei', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-roar: 'Cinzel', 'Zhi Mang Xing', 'STXingkai', 'KaiTi', cursive;
+  --font-num: 'Cinzel', 'Noto Serif SC', 'Times New Roman', serif;
+  /* 对话区：Comic Sans MS 风格的圆润手写体。英文/数字用 Comic Neue（Comic Sans 的免费开源替代），
+     中文落站酷快乐体；两者均为 SIL OFL 授权，可免费商用。名台词 .roar-line 仍走 --font-roar 不变。 */
+  --font-mob: 'Comic Neue', 'ZCOOL KuaiLe', 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+:root,
+[data-theme="shadow"] {
+  color-scheme: dark;
+
+  /* ---- 基底：深紫黑，近黑有纵深 ---- */
+  --bg: #0a0510;
+  --ground: #0a0510;
+  --paper: #100818;
+  --surface: #140b1f;
+  --surface-2: #1a0f25;
+  --story-bg: #1a0f25;
+  --spotlight-bg: var(--story-bg);
+  --glass-bg: rgba(20, 11, 31, 0.82);
+  --glass-border: rgba(168, 85, 247, 0.26);
+
+  /* ---- 魔力球氛围光：极淡的紫罗兰与绯红径向光晕 ---- */
+  --orb-glow:
+    radial-gradient(circle at 18% 16%, rgba(124, 58, 237, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 84%, rgba(220, 38, 38, 0.08), transparent 38%),
+    radial-gradient(circle at 52% 50%, rgba(168, 85, 247, 0.05), transparent 56%);
+
+  /* ---- 文字：暖白 / 浅灰，锐利可读 ---- */
+  --ink: #e5e7eb;
+  --muted: #b3a6c4;
+  --placeholder: #a292b8;
+
+  /* ---- 主色：紫罗兰魔力 ---- */
+  --accent: #a855f7;
+  --accent-deep: #7c3aed;
+  --accent-text: #c084fc;
+  --accent-soft: rgba(124, 58, 237, 0.16);
+  --glow: 0 0 0 1px rgba(168, 85, 247, 0.5), 0 0 22px rgba(124, 58, 237, 0.42);
+  --glow-strong: 0 0 0 1px #a855f7, 0 0 28px rgba(124, 58, 237, 0.68);
+
+  /* ---- 点缀：绯红，仅极少数关键强调 ---- */
+  --crimson: #dc2626;
+  --crimson-bright: #ef4444;
+  --crimson-soft: rgba(220, 38, 38, 0.16);
+  --gold: #c084fc;
+
+  /* ---- 柔和紫光替代硬边方框 ---- */
+  --line: rgba(168, 85, 247, 0.22);
+  --line-strong: rgba(168, 85, 247, 0.42);
+  --soft-shadow: 0 12px 32px rgba(76, 29, 149, 0.26), 0 0 22px rgba(124, 58, 237, 0.16);
+  --soft-shadow-sm: 0 6px 18px rgba(76, 29, 149, 0.22), 0 0 12px rgba(168, 85, 247, 0.12);
+  --hard-shadow: var(--soft-shadow);  /* 旧语义别名 */
+  --focus-ring: 0 0 0 1px #a855f7, 0 0 20px rgba(124, 58, 237, 0.55);
+
+  /* ---- 圆润刻度（同心圆角：外 R，内 R - 6~8px） ---- */
+  --radius-card: 28px;
+  --radius-card-sm: 26px;
+  --radius-inner: 20px;
+  --radius-bubble: 26px;
+  --radius-input: 28px;
+  --radius-row: 18px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+  --radius: var(--radius-pill);       /* 按钮 / 标签默认胶囊 */
+  --radius-sm: var(--radius-pill);
+
+  --title-bg: #0a0510;
+  --title-ink: #e5e7eb;
+  --hud-bg: #140b1f;
+  --hud-bg-night: #0d0616;
+  --veil: rgba(124, 58, 237, 0.12);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+
+  /* ---- 中二文字：毛笔标题的紫光 / 念白段落的舞台光 ---- */
+  --display-glow: 0 0 18px rgba(168, 85, 247, 0.46), 0 0 2px rgba(255, 255, 255, 0.35);
+  --roar-ink: #fbf7ff;
+  --roar-glow: 0 0 22px rgba(168, 85, 247, 0.55), 0 0 2px rgba(255, 255, 255, 0.4);
+  --roar-bg: linear-gradient(100deg, rgba(220, 38, 38, 0.17), rgba(124, 58, 237, 0.2) 46%, rgba(124, 58, 237, 0) 100%);
+  --roar-border: rgba(220, 38, 38, 0.28);
+
+  /* ---- 旧语义别名（组件平滑迁移） ---- */
+  --rose: #dc2626;
+  --rose-soft: var(--crimson-soft);
+  --aubergine: #a855f7;
+  --carmine: #ef4444;
+  --ochre: #c084fc;
+  --pine: #a855f7;
+  --blush: #7c3aed;
+  --plaster: #1a0f25;
+
+  /* ---- Element Plus 对齐暗影模式 ---- */
+  --el-color-primary: #a855f7;
+  --el-color-primary-light-3: #9333ea;
+  --el-color-primary-light-5: #7e22ce;
+  --el-color-primary-light-7: #6b21a8;
+  --el-color-primary-light-8: #581c87;
+  --el-color-primary-light-9: #3b0764;
+  --el-color-primary-dark-2: #c084fc;
+  --el-color-danger: #ef4444;
+  --el-color-success: #a855f7;
+  --el-color-warning: #d97706;
+  --el-text-color-primary: #e5e7eb;
+  --el-text-color-regular: #cbbcd9;
+  --el-text-color-secondary: #b3a6c4;
+  --el-text-color-placeholder: #a292b8;
+  --el-bg-color: #140b1f;
+  --el-bg-color-page: #0a0510;
+  --el-bg-color-overlay: #1a0f25;
+  --el-fill-color-blank: #100818;
+  --el-fill-color-light: #1a0f25;
+  --el-fill-color: #241438;
+  --el-border-color: rgba(168, 85, 247, 0.22);
+  --el-border-color-light: rgba(168, 85, 247, 0.14);
+  --el-border-color-lighter: rgba(168, 85, 247, 0.10);
+  --el-border-radius-base: 9999px;
+  --el-border-radius-small: 9999px;
+  --el-border-radius-round: 9999px;
+  --el-font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+[data-theme="mob"] {
+  color-scheme: light;
+
+  /* ---- 基底：暖白 / 浅米，普通异世界学园 ---- */
+  --bg: #fdf6e3;
+  --ground: #fff7ed;
+  --paper: #fffaf0;
+  --surface: #fff3dc;
+  --surface-2: #f5e7c8;
+  --story-bg: #fff7ed;
+  --spotlight-bg: var(--story-bg);
+  --glass-bg: rgba(255, 247, 237, 0.88);
+  --glass-border: rgba(13, 148, 136, 0.24);
+
+  /* ---- 学园柔光 ---- */
+  --orb-glow:
+    radial-gradient(circle at 18% 16%, rgba(13, 148, 136, 0.10), transparent 42%),
+    radial-gradient(circle at 82% 84%, rgba(217, 119, 6, 0.10), transparent 38%),
+    radial-gradient(circle at 52% 50%, rgba(255, 255, 255, 0.40), transparent 56%);
+
+  /* ---- 文字 ---- */
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --placeholder: #6b7280;
+
+  /* ---- 主色：蓝绿（文字用更深一档保证 WCAG AA） ---- */
+  --accent: #0d9488;
+  --accent-deep: #0f766e;
+  --accent-text: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.10);
+  --glow: 0 0 0 1px #0d9488, 0 0 0 3px rgba(217, 119, 6, 0.18);
+  --glow-strong: 0 0 0 1px #0f766e, 0 0 0 4px rgba(13, 148, 136, 0.24);
+
+  /* ---- 点缀：金色 ---- */
+  --crimson: #d97706;
+  --crimson-bright: #b45309;
+  --crimson-soft: rgba(217, 119, 6, 0.12);
+  --gold: #d97706;
+
+  /* ---- 柔和光晕 ---- */
+  --line: rgba(13, 148, 136, 0.22);
+  --line-strong: rgba(13, 148, 136, 0.42);
+  --soft-shadow: 0 12px 30px rgba(15, 118, 110, 0.14), 0 0 18px rgba(217, 119, 6, 0.10);
+  --soft-shadow-sm: 0 6px 16px rgba(15, 118, 110, 0.10), 0 0 10px rgba(217, 119, 6, 0.08);
+  --hard-shadow: var(--soft-shadow);
+  --focus-ring: 0 0 0 1px #0d9488, 0 0 0 3px rgba(217, 119, 6, 0.18);
+
+  /* ---- 圆润刻度（与暗影模式共用） ---- */
+  --radius-card: 28px;
+  --radius-card-sm: 26px;
+  --radius-inner: 20px;
+  --radius-bubble: 26px;
+  --radius-input: 28px;
+  --radius-row: 18px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+  --radius: var(--radius-pill);
+  --radius-sm: var(--radius-pill);
+
+  --title-bg: #1f2937;
+  --title-ink: #fdf6e3;
+  --hud-bg: #fff3dc;
+  --hud-bg-night: #f5e7c8;
+  --veil: rgba(217, 119, 6, 0.08);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+
+  /* ---- 中二文字：路人模式下毛笔标题不加暗色光晕，保持清爽；念白段落用学园金 / 蓝绿 ---- */
+  --display-glow: none;
+  --roar-ink: #1f2937;
+  --roar-glow: none;
+  --roar-bg: linear-gradient(100deg, rgba(217, 119, 6, 0.13), rgba(13, 148, 136, 0.1) 46%, rgba(13, 148, 136, 0) 100%);
+  --roar-border: rgba(13, 148, 136, 0.28);
+
+  /* ---- 旧语义别名 ---- */
+  --rose: #d97706;
+  --rose-soft: var(--crimson-soft);
+  --aubergine: #0f766e;
+  --carmine: #b45309;
+  --ochre: #b45309;
+  --pine: #0f766e;
+  --blush: #0d9488;
+  --plaster: #f5e7c8;
+
+  /* ---- Element Plus 对齐路人模式 ---- */
+  --el-color-primary: #0f766e;
+  --el-color-primary-light-3: #0d9488;
+  --el-color-primary-light-5: #14b8a6;
+  --el-color-primary-light-7: #5eead4;
+  --el-color-primary-light-8: #99f6e4;
+  --el-color-primary-light-9: #ccfbf1;
+  --el-color-primary-dark-2: #115e59;
+  --el-color-danger: #b45309;
+  --el-color-success: #0f766e;
+  --el-color-warning: #d97706;
+  --el-text-color-primary: #1f2937;
+  --el-text-color-regular: #374151;
+  --el-text-color-secondary: #4b5563;
+  --el-text-color-placeholder: #6b7280;
+  --el-bg-color: #fff7ed;
+  --el-bg-color-page: #fdf6e3;
+  --el-bg-color-overlay: #fff3dc;
+  --el-fill-color-blank: #fffaf0;
+  --el-fill-color-light: #fff3dc;
+  --el-fill-color: #f5e7c8;
+  --el-border-color: rgba(13, 148, 136, 0.22);
+  --el-border-color-light: rgba(13, 148, 136, 0.14);
+  --el-border-color-lighter: rgba(13, 148, 136, 0.10);
+  --el-border-radius-base: 9999px;
+  --el-border-radius-small: 9999px;
+  --el-border-radius-round: 9999px;
+}
+
+/* ========================== 全局基础 ========================== */
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg);
+  background-image: var(--orb-glow);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--el-font-family);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-deep) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--accent-deep);
+  border-radius: var(--radius-pill);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 标题冲击感：黑底白字 + 绯红圆点 + 柔和紫光胶囊 */
+.title-impact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px;
+  background: var(--title-bg);
+  color: var(--title-ink);
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--soft-shadow);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.title-impact::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-circle);
+  background: var(--crimson-bright);
+  box-shadow: 0 0 10px var(--crimson);
+}
+
+/* 主题切换瞬间：魔力涌动的一帧紫光 / 学园的金光，非脉冲 */
+html.theme-switching::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--accent-soft);
+  animation: theme-flash 0.32s var(--ease) forwards;
+}
+@keyframes theme-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ==================== 路由切换动画 ==================== */
+.page-swap-enter-active,
+.page-swap-leave-active {
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+.page-swap-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ==================== Element Plus 全局覆盖 ==================== */
+.el-message-box,
+.el-popper.is-light,
+.el-popper.is-light .el-popper__arrow::before,
+.el-message {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: var(--soft-shadow) !important;
+  color: var(--ink) !important;
+  border-radius: var(--radius-card-sm) !important;
+}
+.el-message {
+  border-radius: var(--radius-pill) !important;
+}
+.el-message .el-message__content,
+.el-message-box__title,
+.el-message-box__content {
+  color: var(--ink) !important;
+}
+.el-message-box__btns .el-button--primary {
+  background: var(--crimson) !important;
+  border-color: var(--crimson) !important;
+  color: #ffffff !important;
+  border-radius: var(--radius-pill) !important;
+}
+.el-button,
+.el-input__wrapper {
+  border-radius: var(--radius-pill) !important;
+}
+.el-textarea__inner {
+  border-radius: var(--radius-input) !important;
+}
+.el-button--primary {
+  background: var(--accent-deep) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+  border-radius: var(--radius-pill) !important;
+}
+.el-button--primary:hover {
+  box-shadow: var(--glow) !important;
+}
+.el-tooltip__popper.is-dark {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--soft-shadow-sm) !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+/* ==================== 降级：减少动态效果 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  html, body, #app,
+  .page-swap-enter-active,
+  .page-swap-leave-active {
+    transition: none !important;
+  }
+  html.theme-switching::after {
+    animation: none !important;
+    display: none;
+  }
+  .theme-toggle-btn,
+  .theme-toggle-btn * {
+    animation: none !important;
+  }
+}

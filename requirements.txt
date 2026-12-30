@@ -1,0 +1,18 @@
+# 后端运行时依赖（Python 3.10+）
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+
+# 配置
+python-dotenv>=1.0
+
+# 存储：MySQL / Redis / Neo4j
+pymysql>=1.1
+cryptography>=42.0
+redis>=5.0
+neo4j>=5.14
+
+# 大模型（DashScope 通过 OpenAI 兼容协议调用）
+langchain-core>=0.3
+langchain-openai>=0.2
+langchain-neo4j>=0.1
